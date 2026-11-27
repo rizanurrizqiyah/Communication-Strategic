@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Comm-Plan Live — Studio Imersif Komunikasi Stratejik</title>
+<meta name="description" content="Studio imersif VR, AR, dan Generative AI untuk MK Komunikasi Stratejik, Prodi Ilmu Komunikasi Universitas Sunan Gresik.">
+<meta name="theme-color" content="#13306B">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="aframe.min.js"></script>
+<style>
+  .sambut{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.35),rgba(10,31,68,.35));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .sambut.tutup{display:none}
+  .sbox{position:relative;width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#0A1F44;border-radius:26px;border:3px solid #fff;box-shadow:0 30px 80px rgba(10,31,68,.45);animation:muncul .35s ease}
+  .slogos{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:#fff;border-bottom:1px solid #E9EEF7}
+  .slogos img{height:46px;width:auto}
+  .slogos .usg{height:54px}
+  .shero{position:relative;overflow:hidden;padding:20px 24px 18px;background:linear-gradient(120deg,#25488F 0%,#13306B 45%,#0D2552 100%);color:#fff}
+  .shero::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-120px;background:rgba(255,255,255,.12)}
+  .shero>*{position:relative;z-index:1}
+  .stop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .live{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#13306B;font-weight:800;font-size:11px;letter-spacing:1.5px;padding:4px 10px;border-radius:6px}
+  .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#13306B;animation:kedip 1s infinite}
+  @keyframes kedip{50%{opacity:.2}}
+  .skecil{font-size:12px;font-weight:700;color:#EEF2F9}
+  .shero h1{margin:4px 0 6px;font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,6vw,48px);letter-spacing:1px;line-height:1;color:#fff}
+  .shero h1 em{font-style:normal;color:#DDE4F2}
+  .shero p{margin:0;font-size:15px;color:#F7F9FC}
+  .gelom{display:flex;gap:3px;align-items:flex-end;height:20px}
+  .gelom i{width:4px;background:#fff;border-radius:2px;animation:eq 1s ease-in-out infinite}
+  .gelom i:nth-child(2){animation-delay:.15s;background:#DDE4F2}.gelom i:nth-child(3){animation-delay:.3s}.gelom i:nth-child(4){animation-delay:.45s;background:#DDE4F2}.gelom i:nth-child(5){animation-delay:.6s}
+  @keyframes eq{0%,100%{height:5px}50%{height:20px}}
+  .ticker{overflow:hidden;white-space:nowrap;background:#EEF2F9;color:#0A1F44;font-weight:700;font-size:12.5px;padding:5px 0;border-bottom:1px solid #DDE4F2}
+  .ticker span{display:inline-block;padding-left:100%;animation:jalan 24s linear infinite}
+  @keyframes jalan{to{transform:translateX(-100%)}}
+  .sisi{padding:16px 24px 22px}
+  .sisi h3{margin:0 0 6px;color:#13306B;font-size:15px;font-family:"Space Grotesk",sans-serif;letter-spacing:.5px}
+  .sisi ul{margin:0 0 14px;padding-left:20px;font-size:14px;color:#1E293B}
+  .sisi li{margin:4px 0}
+  .sisi .chip{background:#EEF2F9;color:#0D2552}
+  .smode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .smod{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;text-decoration:none;border:0;border-radius:18px;padding:14px 16px;color:#fff;font:inherit;cursor:pointer;transition:transform .15s;position:relative;overflow:hidden}
+  .smod::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-25px;top:-30px;background:rgba(255,255,255,.15)}
+  .smod:hover{transform:translateY(-3px)}
+  .smod>span{font-size:28px}
+  .smod b{font-size:16px;font-family:"Space Grotesk",sans-serif}
+  .smod small{color:rgba(255,255,255,.92);font-size:12.5px}
+  .m1{background:linear-gradient(135deg,#25488F,#0D2552);box-shadow:0 12px 24px -14px #0D2552}
+  .m2{background:linear-gradient(135deg,#7D97CF,#25488F);box-shadow:0 12px 24px -14px #25488F}
+  .m3{background:#fff;color:#0A1F44;border:2px solid #C3D0EA!important;box-shadow:0 12px 24px -16px #13306B}
+  .m3 small{color:#46546E!important}.m3::after{background:#EEF2F9}
+  .m4{background:linear-gradient(135deg,#0D2552,#0A1F44);box-shadow:0 12px 24px -14px #0A1F44}
+  .kontrol{margin-top:14px;font-size:12.5px;color:#0D2552;background:#F7F9FC;border:1px solid #E9EEF7;border-radius:12px;padding:10px 12px}
+  .kutip{margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#F7F9FC;border-left:4px solid #13306B;font-size:14px;color:#0A1F44}
+  .kutip small{color:#13306B}
+  @media (max-width:520px){.slogos img{height:34px}.slogos .usg{height:42px}.shero{padding:16px}.shero p{font-size:14px}.sisi{padding:14px}.sisi ul{font-size:13px}.smod{padding:10px}.smod>span{font-size:22px}.smod b{font-size:14px}.smod small{font-size:11.5px}}
+  body.sambut-buka .fab{display:none}
+  /* modern navy & white */
+  .sambut{background:radial-gradient(ellipse at 50% 30%,rgba(76,125,255,.18),rgba(7,22,52,.65))}
+  .sbox{background:linear-gradient(170deg,rgba(10,31,68,.96),rgba(19,48,107,.96));color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(7,22,52,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+  .slogos{background:#fff;border-bottom:0}
+  .shero{background:radial-gradient(500px 220px at 100% 0%,rgba(76,125,255,.45),transparent 60%),transparent;padding-top:22px}
+  .shero::before{background:rgba(255,255,255,.05)}
+  .shero h1{font-size:clamp(34px,6.4vw,56px);letter-spacing:-1px}
+  .shero h1 em{background:linear-gradient(90deg,#fff,#7EA2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .skecil{color:#C3D0EA}.shero p{color:#DDE4F2}
+  .live{background:#fff;color:#0A1F44}.live::before{background:#4C7DFF}
+  .ticker{background:rgba(255,255,255,.07);color:#fff;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+  .sisi h3{color:#AFC4F5}.sisi ul{color:#E9EEF7}
+  .sisi .chip{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18)}
+  .kutip{background:rgba(255,255,255,.06);border-left-color:#4C7DFF;color:#fff}.kutip small{color:#AFC4F5}
+  .m1{background:#fff;color:#0A1F44;box-shadow:0 16px 34px -16px rgba(76,125,255,.9)}.m1 small{color:#46546E!important}.m1::after{background:#EEF2F9}
+  .m2{background:linear-gradient(135deg,#4C7DFF,#1E4389)}
+  .m3{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.35)!important;box-shadow:none}.m3 small{color:#DDE4F2!important}.m3::after{background:rgba(255,255,255,.08)}
+  .m4{background:linear-gradient(135deg,#13306B,#071634);border:1px solid rgba(255,255,255,.15)!important}
+  .kontrol{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#DDE4F2}
+</style>
+</head>
+<body class="imersif sambut-buka">
+
+<div class="sambut" id="mulai">
+  <div class="sbox" role="dialog" aria-modal="true" aria-labelledby="judul-sambut">
+    <div class="slogos"><img class="usg" src="logo-usg.png" alt="Universitas Sunan Gresik"><img src="logo-ilkom.png" alt="Ilmu Komunikasi — Good Communication, Bright Future"></div>
+    <div class="shero">
+      <div class="stop"><span class="live">LIVE</span><div class="gelom"><i></i><i></i><i></i><i></i><i></i></div><span class="skecil">Komunikasi Stratejik (IK3F23) · Prodi Ilmu Komunikasi · Universitas Sunan Gresik</span></div>
+      <h1 id="judul-sambut">COMM-PLAN <em>LIVE</em></h1>
+      <p>Masuk ke studio siaran 360°: jelajahi 12 zona strategi dari riset hingga evaluasi, pegang model komunikasi di meja Anda lewat AR, dan latihan briefing, doorstop, serta krisis bersama <b class="nama-ai">Mrs. Riza</b>.</p>
+    </div>
+    <div class="ticker"><span>● BREAKING: Riset formatif sebelum konten ▸ Petakan stakeholder dengan data ▸ Tujuan harus SMART ▸ Satu pesan payung, banyak kanal ▸ Krisis: cepat, jujur, empatik ▸ Ukur outcome, bukan sekadar output ▸ Anti-hoaks & AI yang bertanggung jawab ●</span></div>
+    <div class="sisi">
+      <div class="kutip">“Strategic communication is the purposeful use of communication by an organization to fulfill its mission.”<br><small>— Hallahan, Holtzhausen, van Ruler, Verčič &amp; Sriramesh (2007)</small></div>
+      <h3>🎯 TUJUAN PEMBELAJARAN</h3>
+      <ul>
+        <li>Menganalisis konsep, model perencanaan, dan peran komunikasi stratejik di ekosistem digital <span class="chip">CPMK 1</span></li>
+        <li>Merumuskan analisis situasi, stakeholder mapping, dan insight audiens berbasis data <span class="chip">CPMK 2</span></li>
+        <li>Merancang pesan, kanal multi-platform, taktik kampanye, serta manajemen krisis <span class="chip">CPMK 3</span></li>
+        <li>Menyusun rancangan kampanye yang etis beserta indikator evaluasinya <span class="chip">CPMK 4</span></li>
+      </ul>
+      <div class="smode">
+        <button class="smod m1" id="masuk"><span>🥽</span><b>Masuk Studio VR</b><small>12 zona strategi 360°</small></button>
+        <a class="smod m2" href="ar.html"><span>📱</span><b>Model AR</b><small>message house, PESO, stakeholder, AMEC</small></a>
+        <a class="smod m3" href="materi.html"><span>🎬</span><b>Materi & Latihan Soal</b><small>mission control, crisis room, kuis</small></a>
+        <button class="smod m4" id="b-chat"><span>👩🏻‍💼</span><b>Tanya <span class="nama-ai">Mrs. Riza</span></b><small>mentor AI & roleplay media</small></button>
+      </div>
+      <div class="kontrol"><b>Cara menjelajah:</b> 💻 seret mouse + <b>W A S D</b> · 📱 gerakkan ponsel, ketuk zona, tombol <b>1–12</b> · 🥽 tekan ikon VR, tatap zona ±1,5 detik. Tiap ketukan pada zona menampilkan langkah berikutnya beserta animasinya.</div>
+    </div>
+  </div>
+</div>
+
+<a-scene id="scene" renderer="antialias: true; colorManagement: true" cursor="rayOrigin: mouse" raycaster="objects: .klik; far: 40" loading-screen="dotsColor: #FFFFFF; backgroundColor: #0A1F44" vr-mode-ui="enabled: true" device-orientation-permission-ui="enabled: true" fog="type: linear; color: #0B2148; near: 45; far: 150">
+  <a-entity id="langit" geometry="primitive: sphere; radius: 300" material="shader: flat; side: back"></a-entity>
+  <a-entity light="type: hemisphere; color: #FFFFFF; groundColor: #7D97CF; intensity: 0.95"></a-entity>
+  <a-entity light="type: directional; color: #FFFFFF; intensity: 0.55" position="6 14 8"></a-entity>
+  
+  <a-entity id="kota"></a-entity>
+  <a-entity id="dunia"></a-entity>
+  <a-entity id="avatar" class="klik"></a-entity>
+  <a-entity id="rig" position="0 0 6.5">
+    <a-entity id="kamera" camera position="0 1.6 0" look-controls="pointerLockEnabled: false; magicWindowTrackingEnabled: true" wasd-controls="acceleration: 24"></a-entity>
+    <a-entity laser-controls="hand: right" raycaster="objects: .klik; far: 30; lineColor: #13306B"></a-entity>
+  </a-entity>
+</a-scene>
+
+<div class="hud">
+  <div class="hud-top">
+    <button class="pill" id="b-menu">☰ Menu</button>
+    <a class="pill" href="materi.html">📚 Materi & Soal</a>
+    <span class="pill logo-pill" style="display:inline-flex;align-items:center;gap:8px;padding:4px 12px;background:#fff"><img src="logo-usg.png" alt="USG" style="height:26px"><img src="logo-ilkom.png" alt="Ilmu Komunikasi" style="height:18px"></span><span class="pill biru">🎙️ Comm-Plan Live</span>
+    <button class="pill" id="b-suasana">🎧 Ambience: mati</button>
+    <a class="pill" href="ar.html">📱 Model AR</a>
+  </div>
+  <div class="petunjuk" id="petunjuk"></div>
+  <div class="info-panel" id="info"></div>
+  <div class="hud-bawah" id="nav"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="ai.js"></script>
+<script src="models.js"></script>
+<script src="studio.js"></script>
+<script src="vr.js"></script>
+</body>
+</html>

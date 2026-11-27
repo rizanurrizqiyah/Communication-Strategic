@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi & Latihan — Comm-Plan Live</title>
+<meta name="theme-color" content="#13306B">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a class="logo-duo" href="index.html"><img src="logo-usg.png" alt="Universitas Sunan Gresik"><img src="logo-ilkom.png" alt="Ilmu Komunikasi"><i class="garis"></i><span>Comm-Plan Live<small>Komunikasi Stratejik</small></span></a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <div class="nav-links">
+      <a href="index.html">🎬 Studio 3D</a>
+      <a href="#mc">Mission Control</a>
+      <a href="#topik">12 Zona</a>
+      <a href="#krisis">Crisis Room</a>
+      <a href="#evaluasi">Evaluasi</a>
+      <a href="#" id="nav-ai">⚙️ AI</a>
+      <a class="cta" href="index.html?vr=1">Masuk Studio VR</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="hero-logos"><img src="logo-usg.png" alt="Universitas Sunan Gresik"><img src="logo-ilkom.png" alt="Ilmu Komunikasi"></div>
+      <span class="badge"><span class="live">LIVE</span> Komunikasi Stratejik (IK3F23) · Prodi Ilmu Komunikasi</span>
+      <h1>Dari insight<br>ke <span class="grad-neon">kampanye yang berdampak</span></h1>
+      <p class="lead">Kuasai siklus riset–perencanaan–implementasi–evaluasi lewat 12 zona studio, rancang kampanye di Mission Control, dan uji nyali di Crisis Room bersama mentor AI <b class="nama-ai">Mrs. Riza</b>.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primer" href="index.html?vr=1">🥽 Masuk Studio VR</a>
+        <a class="btn btn-putih" href="ar.html">📱 Model AR</a>
+        <button class="btn btn-emas" id="hero-ai">👩🏻‍💼 Tanya <span class="nama-ai">Mrs. Riza</span></button>
+      </div>
+      <div class="hero-meta"><span>🎛️ <b>12</b> zona strategi</span><span>🚀 Mission Control</span><span>🚨 Crisis Room</span><span>📝 <b>12</b> soal evaluasi</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 400" width="100%" height="100%">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13306B"/><stop offset=".5" stop-color="#0D2552"/><stop offset="1" stop-color="#7D97CF"/></linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle cx="200" cy="200" r="186" fill="#FFFFFF" stroke="url(#lg1)" stroke-width="6"/>
+        <g filter="url(#glow)" fill="none" stroke-width="4">
+          <circle cx="200" cy="150" r="40" stroke="#7D97CF" opacity=".9"><animate attributeName="r" values="40;120;40" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0;.9" dur="3s" repeatCount="indefinite"/></circle>
+          <circle cx="200" cy="150" r="40" stroke="#13306B"><animate attributeName="r" values="20;100;20" dur="3s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="3s" begin="1s" repeatCount="indefinite"/></circle>
+        </g>
+        <rect x="178" y="98" width="44" height="86" rx="22" fill="url(#lg1)"/>
+        <path d="M160 160 a40 40 0 0 0 80 0" stroke="#0A1F44" stroke-width="6" fill="none"/>
+        <rect x="196" y="200" width="8" height="34" fill="#0A1F44"/><rect x="170" y="232" width="60" height="8" rx="4" fill="#0A1F44"/>
+        <g font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15">
+          <rect x="44" y="262" width="96" height="34" rx="17" fill="#13306B"/><text x="92" y="284" text-anchor="middle" fill="#fff">PAID</text>
+          <rect x="152" y="262" width="96" height="34" rx="17" fill="#C3D0EA"/><text x="200" y="284" text-anchor="middle" fill="#0A1F44">EARNED</text>
+          <rect x="260" y="262" width="96" height="34" rx="17" fill="#7D97CF"/><text x="308" y="284" text-anchor="middle" fill="#0A1F44">SHARED</text>
+          <rect x="152" y="306" width="96" height="34" rx="17" fill="#0D2552"/><text x="200" y="328" text-anchor="middle" fill="#fff">OWNED</text>
+        </g>
+        <rect x="270" y="70" width="84" height="30" rx="6" fill="#13306B"/><text x="312" y="91" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="15" fill="#fff">● ON AIR</text>
+        <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="2.5s" repeatCount="indefinite"/><circle cx="80" cy="110" r="20" fill="#13306B"/><text x="80" y="117" text-anchor="middle" font-size="20" fill="#fff">♥</text></g>
+        <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="3s" repeatCount="indefinite"/><circle cx="108" cy="190" r="16" fill="#7D97CF"/><text x="108" y="196" text-anchor="middle" font-size="15" fill="#0A1F44">💬</text></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="seksi" id="mc">
+    <div class="wrap">
+      <div class="judul-seksi"><div><span class="eyebrow">Simulasi perencanaan · Sub-CPMK 2–4 &amp; 6</span><h2>Mission Control: Campaign Builder 🚀</h2><p class="sub">Pilih brief klien, lalu rancang kampanye langkah demi langkah: petakan stakeholder, tulis tujuan SMART, bangun message house, alokasikan anggaran PESO, dan minta <b class="nama-ai">Mrs. Riza</b> me-review pitch Anda.</p></div></div>
+      <div class="mc">
+        <div class="mc-side" id="mc-side">
+          <h4>CAMPAIGN FLOW</h4>
+          <button class="mc-step aktif" data-s="0"><b>1</b>Brief</button>
+          <button class="mc-step" data-s="1"><b>2</b>Stakeholder</button>
+          <button class="mc-step" data-s="2"><b>3</b>Tujuan SMART</button>
+          <button class="mc-step" data-s="3"><b>4</b>Message House</button>
+          <button class="mc-step" data-s="4"><b>5</b>Media Mix PESO</button>
+          <button class="mc-step" data-s="5"><b>6</b>Pitch & Review AI</button>
+        </div>
+        <div class="mc-main" id="mc-main"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seksi kawung" id="topik">
+    <div class="wrap">
+      <div class="judul-seksi">
+        <div><span class="eyebrow">CPMK 1–4 · Sub-CPMK 1–7 · 12 bahan kajian</span><h2>12 Zona Studio</h2><p class="sub" id="subcpmk"></p></div>
+        <div class="progres"><span>Progres</span><div class="bar"><i id="bar"></i></div><span id="persen">0/12</span></div>
+      </div>
+      <div class="topik-grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="seksi" id="krisis">
+    <div class="wrap">
+      <div class="judul-seksi"><div><span class="eyebrow">Simulasi krisis · SCCT (Coombs) · kearifan kentongan titir</span><h2>Crisis Room 🚨</h2><p class="sub">Simulasi krisis secara real-time: baca linimasa, ambil keputusan sebelum waktu habis, dan lihat dampaknya pada <b>indeks kepercayaan publik</b>. Bisa dimainkan berkelompok di kelas.</p></div></div>
+      <div class="krisis" id="kr"></div>
+    </div>
+  </section>
+
+  <section class="seksi kawung" id="evaluasi">
+    <div class="wrap">
+      <div class="judul-seksi"><div><span class="eyebrow">Asesmen formatif</span><h2>Evaluasi Pemahaman</h2><p class="sub">12 soal pilihan ganda dari seluruh zona. Raih skor ≥ 75 untuk mendapatkan lencana <b>Strategic Communicator</b>.</p></div></div>
+      <div class="kuis-wrap" id="kuis"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="kol">
+      <div><div class="footer-logo"><img src="logo-usg.png" alt="USG"><img src="logo-ilkom.png" alt="Ilmu Komunikasi"></div><h4>🎙️ Comm-Plan Live</h4><p style="margin:0">Media pembelajaran imersif VR/AR + Generative AI untuk MK <b>Komunikasi Stratejik</b> (IK3F23), Program Studi Ilmu Komunikasi, Universitas Sunan Gresik.</p></div>
+      <div><h4>Pengembang</h4><p style="margin:0">Riza Nur Rizqiyah, S.I.Kom., M.I.Kom.<br>Dosen Pengampu</p></div>
+      <div><h4>Rujukan utama</h4><p style="margin:0;font-size:13.5px">Hallahan dkk. (2007) · Holtzhausen &amp; Zerfass (2015) · Botan (2018) · Cornelissen (2020) · Smith (2017) · Macnamara (2016, 2018) · Coombs (2015) · AMEC (2020)</p></div>
+    </div>
+    <p style="margin:18px 0 0;font-size:12.5px;opacity:.8">Seluruh organisasi dalam studi kasus dan simulasi bersifat fiktif. Jawaban AI perlu diverifikasi dengan rujukan dan dosen.</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="panel" role="dialog" aria-modal="true">
+    <div class="panel-head">
+      <button class="tutup" aria-label="Tutup" data-tutup>✕</button>
+      <span class="eyebrow" style="color:#DDE4F2" id="m-saka">Zona 1</span>
+      <h2 id="m-judul">Judul</h2>
+      <div class="tabs" id="m-tabs">
+        <button data-tab="pahami" class="aktif">👁️ Pahami</button>
+        <button data-tab="hayati">📌 Teori & Kearifan</button>
+        <button data-tab="contoh">💼 Contoh Kasus</button>
+        <button data-tab="coba">🧩 Coba</button>
+        <button data-tab="analisis">🧠 Analisis AI</button>
+        <button data-tab="refleksi">📝 Refleksi</button>
+      </div>
+    </div>
+    <div class="panel-body" id="m-body"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
